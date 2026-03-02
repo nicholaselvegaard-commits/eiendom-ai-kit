@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EiendomAI — AI-markedsføring for meglere</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f7f6f3;
+      --white: #ffffff;
+      --dark: #1a1a1a;
+      --accent: #1B4332;
+      --accent2: #40916C;
+      --light-green: #D8F3DC;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    body { background: var(--bg); color: var(--dark); font-family: 'Inter', sans-serif; }
+
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 48px; background: var(--white); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .logo { font-size: 1.2rem; font-weight: 800; color: var(--accent); }
+    .logo span { color: var(--accent2); }
+    .nav-btn { background: var(--accent); color: white; padding: 10px 22px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; text-decoration: none; }
+    .nav-btn:hover { background: var(--accent2); }
+
+    /* HERO */
+    .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 85vh; }
+    .hero-left { padding: 80px 64px; display: flex; flex-direction: column; justify-content: center; background: var(--white); }
+    .tag { display: inline-block; background: var(--light-green); color: var(--accent); font-size: 0.8rem; font-weight: 700; padding: 6px 14px; border-radius: 999px; margin-bottom: 24px; }
+    .hero-left h1 { font-size: 3rem; font-weight: 900; line-height: 1.1; margin-bottom: 20px; color: var(--dark); }
+    .hero-left h1 em { font-style: normal; color: var(--accent2); }
+    .hero-left p { color: var(--muted); font-size: 1.05rem; line-height: 1.7; margin-bottom: 36px; max-width: 480px; }
+    .hero-actions { display: flex; gap: 16px; margin-bottom: 48px; }
+    .btn-green { background: var(--accent); color: white; padding: 14px 28px; border-radius: 10px; font-weight: 700; font-size: 1rem; text-decoration: none; display: inline-block; transition: all 0.2s; }
+    .btn-green:hover { background: var(--accent2); transform: translateY(-2px); }
+    .btn-outline { border: 2px solid var(--accent); color: var(--accent); padding: 14px 28px; border-radius: 10px; font-weight: 600; font-size: 1rem; text-decoration: none; display: inline-block; transition: all 0.2s; }
+    .btn-outline:hover { background: var(--light-green); }
+    .trust-row { display: flex; gap: 28px; }
+    .trust-item { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--muted); }
+    .trust-item span { font-size: 1.1rem; }
+    .hero-right { position: relative; overflow: hidden; }
+    .hero-right img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-right-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(27,67,50,0.3), transparent); }
+    .floating-card { position: absolute; bottom: 40px; left: -20px; background: white; border-radius: 16px; padding: 20px 24px; box-shadow: 0 20px 60px rgba(0,0,0,0.15); min-width: 240px; }
+    .fc-label { font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+    .fc-value { font-size: 1.4rem; font-weight: 800; color: var(--accent); }
+    .fc-sub { font-size: 0.8rem; color: var(--accent2); margin-top: 2px; }
+
+    /* PROBLEM */
+    .problem { padding: 80px 48px; max-width: 1100px; margin: 0 auto; }
+    .section-tag { color: var(--accent2); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; }
+    .section-h { font-size: 2.2rem; font-weight: 800; margin-bottom: 40px; }
+    .pain-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .pain-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
+    .pain-icon { font-size: 2rem; margin-bottom: 12px; }
+    .pain-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .pain-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+
+    /* PRODUCT */
+    .product-section { background: var(--accent); color: white; padding: 80px 0; }
+    .product-inner { max-width: 1100px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .product-inner .section-tag { color: var(--light-green); }
+    .product-inner .section-h { color: white; }
+    .product-inner p { color: rgba(255,255,255,0.7); font-size: 1rem; line-height: 1.7; margin-bottom: 32px; }
+    .feature-list { list-style: none; }
+    .feature-list li { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 12px; font-size: 0.95rem; color: rgba(255,255,255,0.9); }
+    .feature-list li:last-child { border-bottom: none; }
+    .feature-list li::before { content: '✓'; background: var(--accent2); color: white; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; }
+    .demo-box { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; padding: 32px; }
+    .demo-label { font-size: 0.75rem; color: var(--light-green); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+    .demo-prompt { background: rgba(0,0,0,0.2); border-radius: 10px; padding: 16px; font-size: 0.85rem; color: rgba(255,255,255,0.7); font-family: monospace; line-height: 1.6; margin-bottom: 16px; }
+    .demo-result { background: rgba(64,145,108,0.2); border: 1px solid rgba(64,145,108,0.4); border-radius: 10px; padding: 16px; font-size: 0.88rem; color: rgba(255,255,255,0.9); line-height: 1.6; }
+
+    /* PRICING */
+    .pricing { padding: 80px 48px; max-width: 900px; margin: 0 auto; text-align: center; }
+    .price-card { background: var(--white); border: 2px solid var(--accent); border-radius: 24px; padding: 56px; margin-top: 40px; }
+    .price-badge { display: inline-block; background: var(--light-green); color: var(--accent); font-size: 0.8rem; font-weight: 700; padding: 6px 16px; border-radius: 999px; margin-bottom: 24px; }
+    .price-amount { font-size: 4rem; font-weight: 900; color: var(--accent); }
+    .price-amount span { font-size: 1.5rem; vertical-align: top; margin-top: 12px; display: inline-block; }
+    .price-period { color: var(--muted); font-size: 0.9rem; margin-bottom: 32px; }
+    .price-features { list-style: none; text-align: left; max-width: 400px; margin: 0 auto 36px; }
+    .price-features li { padding: 10px 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; font-size: 0.9rem; color: var(--dark); }
+    .price-features li:last-child { border-bottom: none; }
+    .price-features li::before { content: '✓'; color: var(--accent2); font-weight: 800; }
+    .btn-buy-big { background: var(--accent); color: white; border: none; padding: 18px 48px; border-radius: 12px; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: all 0.2s; display: inline-block; text-decoration: none; }
+    .btn-buy-big:hover { background: var(--accent2); transform: translateY(-2px); }
+    .guarantee { color: var(--muted); font-size: 0.85rem; margin-top: 16px; }
+
+    footer { text-align: center; padding: 40px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); background: var(--white); }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 60px 24px; }
+      .hero-left h1 { font-size: 2.2rem; }
+      .pain-grid { grid-template-columns: 1fr; }
+      .product-inner { grid-template-columns: 1fr; }
+      nav, .problem, .pricing { padding-left: 24px; padding-right: 24px; }
+      .product-inner { padding: 0 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Eiendom<span>AI</span></div>
+  <a href="#kjop" class="nav-btn">Kom i gang →</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="tag">🏠 Bygget for eiendomsmeglere</div>
+    <h1>Få <em>profesjonell</em> markedsføring for hver bolig på under 2 minutter</h1>
+    <p>AI-verktøy som skriver boligannonser, Instagram-poster og salgsmail for deg. Skreddersydd for norske meglere.</p>
+    <div class="hero-actions">
+      <a href="#kjop" class="btn-green">Start i dag →</a>
+      <a href="#hvordan" class="btn-outline">Se demo</a>
+    </div>
+    <div class="trust-row">
+      <div class="trust-item"><span>🔒</span> Trygg betaling med Stripe</div>
+      <div class="trust-item"><span>⚡</span> Tilgang umiddelbart</div>
+      <div class="trust-item"><span>🇳🇴</span> Norsk tilpasset</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=900&q=80" alt="Moderne bolig">
+    <div class="hero-right-overlay"></div>
+    <div class="floating-card">
+      <div class="fc-label">Tid spart per bolig</div>
+      <div class="fc-value">3.5 timer</div>
+      <div class="fc-sub">↑ mer tid til kunder</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="section-tag">Problemet</div>
+  <div class="section-h">Meglere bruker for mye tid på skrivearbeid</div>
+  <div class="pain-grid">
+    <div class="pain-card">
+      <div class="pain-icon">⏰</div>
+      <h3>3-4 timer per bolig</h3>
+      <p>Gjennomsnittlig tid en megler bruker på å skrive annonse, sosiale medier og e-poster for én enebolig.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">😩</div>
+      <h3>Blank side-problemet</h3>
+      <p>Det er vanskelig å skrive engasjerende tekst til alle boliger. Særlig når du håndterer 10+ objekter samtidig.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">💰</div>
+      <h3>Dårlig tekst koster penger</h3>
+      <p>Svak annonsetekst gir færre visninger. Færre visninger gir lavere budpris. Det går ut over kunden og provisjonen din.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT -->
+<div class="product-section" id="hvordan">
+  <div class="product-inner">
+    <div>
+      <div class="section-tag">Løsningen</div>
+      <div class="section-h">Lim inn fakta. Få profesjonell tekst.</div>
+      <p>EiendomAI er en samling av 80+ ferdige AI-prompts for eiendomsmeglere. Du fyller inn boligdetaljer, AI-en skriver. Det tar 2 minutter.</p>
+      <ul class="feature-list">
+        <li>Finn.no-annonsetekster som selger</li>
+        <li>Instagram-karusell for hver bolig</li>
+        <li>Personlige salgsmailer til potensielle kjøpere</li>
+        <li>Budprosess-oppdateringer til kunder</li>
+        <li>Nabolagsbeskrivelser på under 60 sekunder</li>
+        <li>Open House-invitasjoner</li>
+        <li>Norsk, profesjonell tone alltid</li>
+      </ul>
+    </div>
+    <div>
+      <div class="demo-box">
+        <div class="demo-label">🤖 Eksempel: Du skriver inn</div>
+        <div class="demo-prompt">Bolig: 3-roms leilighet, Bodø sentrum. 78m², 3. etasje, byggeår 1998. Nytt bad 2021. Fjordutsikt. Pris: 2,9 mill. Fellesgjeld: 180.000.</div>
+        <div class="demo-label" style="margin-top: 16px;">✨ AI skriver på sekunder</div>
+        <div class="demo-result">"Velkommen til en lys og gjennomtenkt 3-roms i hjertet av Bodø. Nyt fjordutsikten fra stuen eller ta en morgenkaffe på balkongen. Badet er totalrenovert i 2021 — her er alt gjort. For deg som vil ha alt på ett sted: gangavstand til sjefsjokken, sentrum og friluft. Prisant: 2.900.000 + f.gjeld 180.000."</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div class="pricing" id="kjop">
+  <div class="section-tag">Pris</div>
+  <div class="section-h">Enkel prising. Ingen abonnement.</div>
+  <div class="price-card">
+    <div class="price-badge">🏠 Komplett meglerpakke</div>
+    <div class="price-amount"><span>kr</span>799</div>
+    <div class="price-period">engangsbetaling — lifetime tilgang</div>
+    <ul class="price-features">
+      <li>80+ AI-prompts for meglere</li>
+      <li>Finn.no-annonsetekster</li>
+      <li>Instagram + Facebook-maler</li>
+      <li>Salgsmailer og budrunde-oppdateringer</li>
+      <li>Nabolagsbeskrivelser</li>
+      <li>Notion-mal inkludert</li>
+      <li>Gratis oppdateringer for alltid</li>
+    </ul>
+    <a href="#" onclick="alert('Stripe checkout kommer her!')" class="btn-buy-big">Kjøp nå — kr 799 →</a>
+    <div class="guarantee">🔒 Trygg betaling med Stripe · 30 dagers pengene-tilbake-garanti</div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 EiendomAI · Laget for norske eiendomsmeglere · Trygg betaling med Stripe</p>
+</footer>
+
+</body>
+</html>
